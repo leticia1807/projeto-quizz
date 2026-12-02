@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desafio de Hash</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            background: #ffffff;
+            color: #222;
+            width: 100%;
+            max-width: 550px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b80;
+            margin-bottom: 12px;
+        }
+
+        .descricao {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #ddd;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #536dfe;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #536dfe;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #304ffe;
+            transform: scale(1.02);
+        }
+
+        .resultado {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f2f4ff;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .resultado p {
+            margin: 10px 0;
+            word-break: break-word;
+        }
+
+        .mensagem {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 9px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .sucesso {
+            background: #d8f8e1;
+            color: #137333;
+        }
+
+        .erro {
+            background: #ffe0e0;
+            color: #b71c1c;
+        }
+
+        .rodape {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Desafio de Hash</h1>
+
+        <p class="descricao">
+            Descubra se duas palavras diferentes podem
+            gerar o mesmo valor de hash!
+        </p>
+
+        <label for="palavra1">Primeira palavra:</label>
+        <input
+            type="text"
+            id="palavra1"
+            placeholder="Digite uma palavra"
+        >
+
+        <label for="palavra2">Segunda palavra:</label>
+        <input
+            type="text"
+            id="palavra2"
+            placeholder="Digite outra palavra"
+        >
+
+        <button onclick="verificarHash()">
+            CALCULAR HASH
+        </button>
+
+        <div class="resultado" id="resultado">
+
+            <h3>📊 Resultado do cálculo</h3>
+
+            <p id="texto1"></p>
+            <p id="texto2"></p>
+
+            <div id="mensagem" class="mensagem"></div>
+
+        </div>
+
+        <div class="rodape">
+            Projeto educativo - Criptografia e Segurança Digital
+        </div>
+
+    </div>
+
+    <script>
+
+        // Funcao para calcular o hash
+        function calcula_hash(senha) {
+
+            let valor = 0;
+
+            for (let letra of senha) {
+                valor = valor + letra.charCodeAt(0);
+            }
+
+            return valor;
+        }
+
+        // Funcao principal
+        function verificarHash() {
+
+            let senha1 = document.getElementById("palavra1").value;
+            let senha2 = document.getElementById("palavra2").value;
+
+            let areaResultado = document.getElementById("resultado");
+            let mensagem = document.getElementById("mensagem");
+
+            if (senha1.trim().length < 2 || senha2.trim().length < 2) {
+                alert("Digite duas palavras com pelo menos duas letras!");
+                return;
+            }
+
+            if (senha1 === senha2) {
+                alert("Digite duas palavras diferentes!");
+                return;
+            }
+
+            let hash1 = calcula_hash(senha1);
+            let hash2 = calcula_hash(senha2);
+
+            document.getElementById("texto1").innerText =
+                "Palavra 1: " + senha1 + " | Hash: " + hash1;
+
+            document.getElementById("texto2").innerText =
+                "Palavra 2: " + senha2 + " | Hash: " + hash2;
+
+            areaResultado.style.display = "block";
+
+            if (hash1 === hash2) {
+
+                mensagem.className = "mensagem sucesso";
+
+                mensagem.innerText =
+                    "✅ COLISÃO ENCONTRADA! As palavras são diferentes, mas possuem o mesmo hash.";
+
+            } else {
+
+                mensagem.className = "mensagem erro";
+
+                mensagem.innerText =
+                    "❌ Não houve colisão. Os valores de hash são diferentes.";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+
+   
